@@ -21,7 +21,7 @@ export function ChatView() {
 
   return (
     <div
-      className="flex h-full flex-col bg-repeat"
+      className="flex h-full flex-col overflow-hidden bg-repeat"
       style={{ backgroundImage: `url(${doodleBackground})` }}
     >
       {error && (

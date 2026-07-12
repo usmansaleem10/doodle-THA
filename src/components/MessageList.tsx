@@ -59,7 +59,7 @@ export function MessageList({
       role="log"
       aria-live="polite"
       aria-label="Messages"
-      className="flex-1 overflow-y-auto"
+      className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
     >
       {isLoading ? (
         <Skeleton />
