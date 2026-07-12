@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { config } from '../lib/config';
 import { normalizeApiError } from './errors';
 import type { NormalizedApiError } from './types';
@@ -17,28 +18,22 @@ export class ApiError extends Error {
 
 const REQUEST_TIMEOUT_MS = 15_000;
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const abortController = new AbortController();
-  const timeoutId = setTimeout(() => abortController.abort(), REQUEST_TIMEOUT_MS);
+export const apiClient = axios.create({
+  baseURL: config.apiBaseUrl,
+  timeout: REQUEST_TIMEOUT_MS,
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${config.apiToken}`,
+  },
+});
 
-  try {
-    const response = await fetch(`${config.apiBaseUrl}${path}`, {
-      ...init,
-      signal: abortController.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${config.apiToken}`,
-        ...init.headers,
-      },
-    });
-
-    const responseBody = response.status === 204 ? null : await response.json().catch(() => null);
-
-    if (!response.ok) {
-      throw new ApiError(normalizeApiError(response.status, responseBody));
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error: unknown) => {
+    if (axios.isAxiosError(error)) {
+      const status = error.response?.status ?? 0;
+      throw new ApiError(normalizeApiError(status, error.response?.data));
     }
-    return responseBody as T;
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
+    throw error;
+  },
+);

@@ -60,9 +60,9 @@ above it:
 components ──▶ hooks (TanStack Query) ──▶ api client ──▶ fetch ──▶ Doodle API
 ```
 
-- **`src/api`** — typed API client (`apiFetch` adds the Bearer header and a request timeout),
-  `getMessages`/`createMessage`, and defensive error normalization for the backend's three
-  different error shapes.
+- **`src/api`** — a typed axios client (Bearer header, request timeout, and a response
+  interceptor that normalizes the backend's three different error shapes), plus
+  `getMessages`/`createMessage`.
 - **`src/hooks`** — `useMessages` (initial load, `after`-polling, load-older), `useSendMessage`
   (optimistic send with rollback and retry), and `useIdentity` (display name in `localStorage`).
 - **`src/components`** — presentational UI: `ChatView`, `MessageList`, `MessageItem`,

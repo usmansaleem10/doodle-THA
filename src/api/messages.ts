@@ -1,4 +1,4 @@
-import { apiFetch } from './client';
+import { apiClient } from './client';
 import { decodeEntities } from '../lib/html';
 import type { Message, CreateMessageBody, GetMessagesParams } from './types';
 
@@ -10,24 +10,12 @@ function decodeMessage(message: Message): Message {
   };
 }
 
-function buildMessagesPath({ after, before, limit }: GetMessagesParams): string {
-  const searchParams = new URLSearchParams();
-  if (after) searchParams.set('after', after);
-  if (before) searchParams.set('before', before);
-  if (limit) searchParams.set('limit', String(limit));
-  const queryString = searchParams.toString();
-  return `/api/v1/messages${queryString ? `?${queryString}` : ''}`;
-}
-
 export async function getMessages(params: GetMessagesParams): Promise<Message[]> {
-  const messages = await apiFetch<Message[]>(buildMessagesPath(params));
-  return messages.map(decodeMessage);
+  const { data } = await apiClient.get<Message[]>('/api/v1/messages', { params });
+  return data.map(decodeMessage);
 }
 
 export async function createMessage(body: CreateMessageBody): Promise<Message> {
-  const createdMessage = await apiFetch<Message>('/api/v1/messages', {
-    method: 'POST',
-    body: JSON.stringify(body),
-  });
-  return decodeMessage(createdMessage);
+  const { data } = await apiClient.post<Message>('/api/v1/messages', body);
+  return decodeMessage(data);
 }

@@ -20,16 +20,16 @@ describe('messages api', () => {
   });
 
   it('forwards pagination params in the query string', async () => {
-    let requestedUrl = '';
+    let params = new URLSearchParams();
     server.use(
       http.get('*/api/v1/messages', ({ request }) => {
-        requestedUrl = request.url;
+        params = new URL(request.url).searchParams;
         return HttpResponse.json([]);
       }),
     );
     await getMessages({ after: '2024-01-12T10:00:00Z', limit: 10 });
-    expect(requestedUrl).toContain('after=2024-01-12T10%3A00%3A00Z');
-    expect(requestedUrl).toContain('limit=10');
+    expect(params.get('after')).toBe('2024-01-12T10:00:00Z');
+    expect(params.get('limit')).toBe('10');
   });
 
   it('POSTs a new message and returns it', async () => {
