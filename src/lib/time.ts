@@ -15,7 +15,7 @@ const MONTH_ABBREVIATIONS = [
 
 export function formatTimestamp(iso: string): string {
   const date = new Date(iso);
-  const minutes = String(date.getUTCMinutes()).padStart(2, '0');
-  const month = MONTH_ABBREVIATIONS[date.getUTCMonth()];
-  return `${date.getUTCDate()} ${month} ${date.getUTCFullYear()} ${date.getUTCHours()}:${minutes}`;
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  const month = MONTH_ABBREVIATIONS[date.getMonth()];
+  return `${date.getDate()} ${month} ${date.getFullYear()} ${date.getHours()}:${minutes}`;
 }
