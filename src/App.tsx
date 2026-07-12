@@ -1,3 +1,12 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ChatView } from './components/ChatView';
+
+const queryClient = new QueryClient();
+
 export default function App() {
-  return <div className="flex h-full items-center justify-center text-doodle-muted">Loading…</div>;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ChatView />
+    </QueryClientProvider>
+  );
 }
